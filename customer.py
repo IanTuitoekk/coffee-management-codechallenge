@@ -1,4 +1,4 @@
-from order import Order   
+from order import Order
 
 class Customer:
     all_customers = []
@@ -24,3 +24,15 @@ class Customer:
 
     def create_order(self, coffee, price):
         return Order(self, coffee, price)
+
+    @classmethod
+    def most_aficionado(cls, coffee):
+        """Return the customer who spent the most on a given coffee"""
+        top_customer = None
+        max_spent = 0
+        for customer in cls.all_customers:
+            spent = sum(order.price for order in customer.orders() if order.coffee == coffee)
+            if spent > max_spent:
+                max_spent = spent
+                top_customer = customer
+        return top_customer
